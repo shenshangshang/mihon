@@ -230,7 +230,7 @@ fun BookDto.toSChapter(baseUrl: String, chapterNameTemplate: String = "{number} 
         chapter_number = metadata.numberSort
         url = "$baseUrl/api/v1/books/$id"
         name = buildString {
-            val num = metadata.number.ifBlank { number.toInt().toString() }
+            val num = metadata.number.ifBlank { this@toSChapter.number.toInt().toString() }
             append(num).append(" - ").append(metadata.title.ifBlank { name })
             if (size.isNotBlank()) append(" ($size)")
         }
